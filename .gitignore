@@ -1,0 +1,10 @@
+__pycache__/
+out/
+models/
+refs/tex/
+audio/pre.wav
+audio/music.wav
+audio/fx.wav
+node_modules/
+.venv/
+.env*
