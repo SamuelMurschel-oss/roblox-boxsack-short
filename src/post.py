@@ -24,7 +24,7 @@ def cap(s):
 HU=[text('HUSS!',s*k,c,'#1a0508',22*k,r) for s,c,r in((210,'#ffe14a',7),(240,'#ffb02e',-6),(280,'#ff4b36',4))]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); vg=1-.26*np.clip(((xx/W-.5)**2*1.5+(yy/H-.5)**2*1.5)*2-.25,0,1)[...,None]
 fs=sorted(glob.glob(D+'/*.png')); N=int(T['dur']*FPS); have={int(os.path.basename(f)[:-4]):f for f in fs}
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','audio/mix.wav','-c:v','libx264','-preset',os.environ.get('PRESET','medium'),'-crf',os.environ.get('CRF','17'),'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','256k','-t',str(N/FPS),'-movflags','+faststart',O],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','audio/mix.wav','-c:v','libx264','-preset',os.environ.get('PRESET','medium'),'-crf',os.environ.get('CRF','19'),'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-af','volume=-1dB,alimiter=limit=0.76:level=0:attack=2:release=60','-c:a','aac','-b:a','256k','-ar','48000','-t',str(N/FPS),'-movflags','+faststart',O],stdin=subprocess.PIPE)
 last=None
 for i in range(N):
     if i in have: last=cv2.imread(have[i])
@@ -42,6 +42,6 @@ for i in range(N):
         c=[w for w in words if w[1]-.04<=t]
         if c:
             w=c[-1]; nx=[q[1] for q in words if q[1]>w[1]]; end=min(w[2]+.28,(nx[0]-.04) if nx else 1e9)
-            if t<end: d=t-w[1]+.04; comp(a,cap(w[0]),W/2,H*.625,1+.16*np.exp(-d*24))
+            if t<end: d=t-w[1]+.04; comp(a,cap(w[0]),W/2,H*(.27 if 55.3<w[1]<57.6 else .625),1+.16*np.exp(-d*24))
     p.stdin.write(np.clip(a,0,255).astype(np.uint8).tobytes())
 p.stdin.close(); print('rc',p.wait(),'frames',len(have),'/',N)
