@@ -28,4 +28,4 @@ if __name__=='__main__':
             if os.path.exists(p): continue
             try: at(i/FPS); bpy.context.scene.cycles.seed=i%7; render(p)
             except Exception as ex: print('ERR',i,repr(ex),flush=True); raise
-        print('DONE')
+        else: print('DONE')
