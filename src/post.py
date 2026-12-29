@@ -17,8 +17,8 @@ cache={}
 def cap(s):
     s=s.upper().strip('.,?!'); key=s
     if key not in cache:
-        sz=128*k; im=text(s,sz,'#ffffff','#000000',13*k)
-        while im.width>W*.94: sz*=.92; im=text(s,sz,'#ffffff','#000000',13*k)
+        sz=165*k; im=text(s,sz,'#ffffff','#000000',16*k)
+        while im.width>W*.94: sz*=.92; im=text(s,sz,'#ffffff','#000000',16*k)
         cache[key]=im
     return cache[key]
 HU=[text('HUSS!',s*k,c,'#1a0508',22*k,r) for s,c,r in((210,'#ffe14a',7),(240,'#ffb02e',-6),(280,'#ff4b36',4))]
@@ -34,7 +34,7 @@ for i in range(N):
     a=np.clip(a,0,255); ml=a.mean(); gm=np.interp(ml,(35,85),(.80,1.)); a=255*(a/255)**gm; g=a.mean(2,keepdims=True); a=g+(a-g)*1.08; a=np.clip(a*vg,0,255)
     for j,h in enumerate(HITS):
         d=t-h
-        if -.02<=d<.07: a=a*.72+255*.28*(1-max(0,d)/.09)
+        if -.02<=d<.07: a=a*.84+255*.16*(1-max(0,d)/.09)
     hu=[(j,h) for j,h in enumerate(HITS) if h-.02<=t<h+(.32 if j%3<2 else .62)]
     if hu:
         j,h=hu[-1]; d=max(0,t-h); sc=1+.45*np.exp(-d*26)-.04*np.sin(min(1,d*8)*np.pi); comp(a,HU[j%3],W/2+(-60,60,0)[j%3]*k,H*(.27,.31,.285)[j%3],sc)
@@ -42,6 +42,6 @@ for i in range(N):
         c=[w for w in words if w[1]-.04<=t]
         if c:
             w=c[-1]; nx=[q[1] for q in words if q[1]>w[1]]; end=min(w[2]+.28,(nx[0]-.04) if nx else 1e9)
-            if t<end: d=t-w[1]+.04; comp(a,cap(w[0]),W/2,H*.60,1+.16*np.exp(-d*24))
+            if t<end: d=t-w[1]+.04; comp(a,cap(w[0]),W/2,H*.625,1+.16*np.exp(-d*24))
     p.stdin.write(np.clip(a,0,255).astype(np.uint8).tobytes())
 p.stdin.close(); print('rc',p.wait(),'frames',len(have),'/',N)

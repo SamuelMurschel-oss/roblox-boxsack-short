@@ -19,7 +19,11 @@ if __name__=='__main__':
     else:
         o=sys.argv[2]; os.makedirs(o,exist_ok=True); st_,of=int(sys.argv[3]),int(sys.argv[4]); w,h,spp=map(int,sys.argv[5:8]); a,b=(float(sys.argv[8]),float(sys.argv[9])) if len(sys.argv)>9 else (0,DUR)
         init(w,h,spp); N=int(DUR*FPS); fr=[i for i in range(N) if a<=i/FPS<b]
-        for i in fr[of::st_]:
+        fr=fr[of::st_]; mine=sorted(fr,key=lambda i:((i//st_)%2,i)) if st_%2 else fr; T0=time.time()
+        for i in mine:
+            if time.time()-T0>float(os.environ.get('MAXSEC','6900')): print('PAUSE'); break
+            if os.path.exists(f'{o}/{i:05d}.png'): continue
+            pass
             p=f'{o}/{i:05d}.png'
             if os.path.exists(p): continue
             try: at(i/FPS); bpy.context.scene.cycles.seed=i%7; render(p)

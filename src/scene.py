@@ -24,7 +24,7 @@ def vis(*names):
     W.vis=k
     for lc in bpy.context.view_layer.layer_collection.children: lc.exclude=(lc.name not in names)
 def look(p,t,fov=45,roll=0):
-    p,t=Vector(p),Vector(t); q=(t-p).to_track_quat('-Z','Y'); W.cam.location=p; W.cam.rotation_mode='QUATERNION'; W.cam.rotation_quaternion=q@Euler((0,0,roll)).to_quaternion(); W.cam.data.lens=18/math.tan(math.radians(fov)/2); lights(t); clear()
+    p,t=Vector(p),Vector(t); q=(t-p).to_track_quat('-Z','Y'); W.cam.location=p; W.cam.rotation_mode='QUATERNION'; W.cam.rotation_quaternion=q@Euler((0,0,roll)).to_quaternion(); W.cam.data.lens=18/math.tan(math.radians(fov)/2); lights(t); clear(); hidemotes()
 def clear():
     c=W.cam.location; f=Vector(W.focus) if W.focus else None
     for e in W.act:
@@ -33,6 +33,9 @@ def clear():
             d=f-c; u=(q-c).dot(d)/d.dot(d)
             if 0<u<1.0 and (c+d*u-q).length<W.fr: hide=True
         ch.show(not hide and not ch.off)
+def hidemotes():
+    c=W.cam.location
+    for m in W.motes: m[0].hide_render=(Vector(m[0].location)-c).length<22
 def lights(t):
     c=W.cam.location; t=Vector(t); d=t-c; L=d.length; r=d.cross(Vector((0,0,1))).normalized()
     W.key.location=c-r*L*.35+Vector((0,0,L*.32)); W.key.data.energy=W.keyE*L*L*1.3; W.key.data.shadow_soft_size=L*.05

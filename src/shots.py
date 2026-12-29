@@ -118,7 +118,7 @@ def E_mid(T,wob=0,*x):
     crowd(('mid',),T,wob); mx=-2+3*sin(T*.9); act(W.mow['ch'].at(mx,-13.5,ZM,-pi/2*(1 if cos(T*.9)>0 else -1)*-1),'walk',T*.6); W.mow['ch'].pose(1.1,1.1); d=1 if cos(T*.9)>0 else -1; W.mow['ch'].root.rotation_euler.z=d*pi/2; W.mower.location=(mx+d*3.4,-13.5,ZM); W.mower.rotation_euler=(0,0,d*pi/2)
     sw=.6*sin(T*2.4); c=W.swing['ch']; c.at(-8,-3+3.8*sin(sw),ZM+6-3.8*cos(sw)-.6,0,pitch=sw); c.pose(2.6,2.6,ll=1.4+sw*.4,rl=1.4+sw*.4); c.lift(-2)
     for i,e in enumerate(W.fam): a=rad((200,340,250,295)[i]) ; q=e['ch']; act(q.at(4.6*cos(a+pi*(i<2)*1)*1.0,-22+4.0*abs(sin(a))*(1),ZM,0),'talk',T)
-def E_poor(T,*x,cr=True,amb=.55,sam=False,key=10,rim=7,**k):
+def E_poor(T,*x,cr=True,amb=.55,sam=False,key=16,rim=8,**k):
     W.keyE=key; W.rimE=rim; vis('shell','poor',*x); sky('#262a40','#343c5c','#46507a',amb*1.3,26); dents(T); debris(T); motes(T); bulbs(T)
     if cr: crowd(('poor',),T,**k)
 def E_rich(T,*x,**k):
@@ -215,7 +215,7 @@ def s18(t,u,T):
     look((lerp(-16,14,u),-27,ZP+7+.6*sin(T*8)),(lerp(-8,8,u),12,ZP+12),54,.13*sin(T*4.2))
 SX=(-1.2,-18,ZP+.2)
 @shot(st('e1'))
-def s19(t,u,T): E_poor(T,'hero','sam'); W.focus=(0,-20,ZP+4); W.fr=4; house_state(T,99); s=act(W.sam.at(0,-20,ZP+.2,0),'wave',T); s.f(['smile+a','smile','smile+o'][int(t*7)%3] if t<.6 else 'happy'); look(lv((.2,-34,ZP+5.2),(0,-29.5,ZP+5),ease(t/.5)),(0,-20,ZP+4.4),40)
+def s19(t,u,T): E_poor(T,'hero','sam'); W.focus=(0,-20,ZP+4); W.fr=4; house_state(T,99); s=act(W.sam.at(0,-20,ZP+.2,0),'wave',T); s.pose(.1,2.75,.12,-.30-.28*sin(t*13),hz=.06*sin(t*6)); s.f(['smile+a','smile','smile+o'][int(t*7)%3] if t<.6 else 'happy'); look(lv((.2,-34,ZP+5.2),(0,-29.5,ZP+5),ease(t/.5)),(0,-20,ZP+4.4),40)
 @shot(st('e2'))
 def s20(t,u,T): E_poor(T,'hero','sam'); W.focus=(-2,-8,ZP+4); W.fr=5; house_state(T,99); s=W.sam.at(-4.0,-8,ZP+.2,.2); s.pose(1.5+.2*sin(t*8),.2,-.9,.1,hz=.1); s.f('happy' if t>.3 else 'smile+a'); look(lv((-1.5,-33,ZP+7),(-1,-30,ZP+6.4),ease(u)),(-.2,0,ZP+5.6),48)
 @shot(st('*3'))
@@ -347,7 +347,7 @@ def s46(t,u,T): party(T); s=samfloat(T,'smile'); s.pose(.7,1.35+.5*ease(sin(t*3)
 def s47(t,u,T):
     party(T); s=samfloat(T,'smile'); q=ease((t-.3)/.3); W.shades.location=(0,-.04*q,-.30*q); s.f('worry' if q>.3 else 'smile'); s.pose(.7,1.2,.55,.0,1.5,1.5,hx=-.12*q); k=.15*ease(u); W.sun.data.energy=lerp(3.6,.9,ease((t-.2)/.5)); look(lv((1.4,-25,ZR+4.6),(1.1,-22,ZR+4.7),ease(u)),(FX,FY,ZR+4.1),38)
 def kick(T,amt): 
-    G=W.G; G.at(GX+30+58*max(0,amt-.45)/.55,0,GF+88*max(0,amt-.45)/.55,pi/2); G.pose(.9,-.9,.35,.35,0,lerp(-.5,2.45,amt),tx=-.38*amt,hx=.35*amt); G.legs[1].rotation_euler.z=-.10; G.body.rotation_euler=(0,0,0); G.f('grr' if amt>.6 else 'smug'); return G
+    G=W.G; G.at(GX+30+58*max(0,amt-.45)/.55,0,GF+88*max(0,amt-.45)/.55,pi/2); G.pose(-.75,-1.0,.35,.35,0,lerp(-.5,2.45,amt),tx=-.38*amt,hx=.35*amt); G.legs[1].rotation_euler.z=-.10; G.body.rotation_euler=(0,0,0); G.f('grr' if amt>.6 else 'smug'); return G
 @shot(st('m2'))
 def s48(t,u,T): E_gym(T); q=.38*ease(t/.4)*(1)+.0; kick(T,max(0,q+.10*sin(t*8)*(t>.4))); W.sam.show(False); look(lv((70,-860,60),(40,-760,120),ease(u)),(-90,0,122),44)
 @shot(st('*5'))
